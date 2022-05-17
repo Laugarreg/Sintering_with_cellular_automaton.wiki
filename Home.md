@@ -1,4 +1,4 @@
-Codes for the study of the sintering process of amorphous materials by means of cellular automata. They have been developed as part of research for the development of advanced ceramics.
+Codes for the study of the sintering process of amorphous materials by cellular automaton. They have been developed as part of research for the development of advanced ceramics.
 
 ## Code table
 
