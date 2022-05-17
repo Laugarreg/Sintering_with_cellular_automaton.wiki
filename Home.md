@@ -5,7 +5,7 @@ Codes for the study of the sintering process of amorphous materials by cellular 
 | Code file                    | Input file       | Programming language  | 
 |------------------------------|------------------|-----------------------|
 | `global_var_automata.f90`    |                  | Fortran90             |
-| `Automata.f90`               | `automata.inp`   | Fortran90             | 
+| `Automata.f90`               | `automata.in`    | Fortran90             | 
 
 
 ## About us
