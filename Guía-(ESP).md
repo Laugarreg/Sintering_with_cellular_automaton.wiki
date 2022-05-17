@@ -86,9 +86,7 @@ REAL(8), DIMENSION(:), ALLOCATABLE :: ener_prom		! Energías para promedio
 Funciones:
 - **KRON (i_ind, j_ind)**: Selecciona la energía de interfase correspondiente a la pareja de celdas en contacto *i_ind* y *j_ind*.
 - **ENERGIA (i_cell, j_cell, tipo)**: Calcula la energía de la celda de evolución 2x2:
-| `i_cell, j_cell`           |  `i_cell + 1, j_cell`          |
-|------------------------------|------------------------------------|
-|  `i_cell, j_cell + 1`  |  `i_cell + 1, j_cell + 1`  | 
+
 - **E_TOTAL ()**:
 
 ## Código principal
