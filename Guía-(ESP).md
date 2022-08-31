@@ -88,4 +88,32 @@ Funciones:
 - **ENERGIA (i_cell, j_cell, tipo)**: Calcula la energía de la celda de evolución 2x2 que tiene en la esquina superior izquierda la celda *i_cell*, *j_cell*. La variable de entrada *tipo* identifica la configuración de la materia dentro de la celda 2x2.
 - **E_TOTAL ()**: Calcula la energía total del sistema a partir de las energías de interfase entre todas las parejas de celdas en contacto.
 
-## Código principal
+## Código principal y subrutinas
+
+
+### Subrutina: *LECTURA_INPUTS*
+Se cargan los parámetros de entrada de la simulación a partir del fichero de entrada <code>automata.in</code>.
+
+### Subrutina: *DEFINE_PATH*
+Se crea la carpeta donde se almacenan los resultados de la simulación, cuyo nombre hace referencia a algunos de los parametros de entrada. Además, se abren los ficheros que registran la evolución de las magnitudes de interés: <code>energía.dat</code>, <code>movilidad.dat</code>, <code>porosidad.dat</code>, <code>energia-promedio.dat</code>, <code>energia-minima.dat</code>, <code>masa.dat</code> y <code>energia-especifica.dat</code>.
+
+### Subrutina: *INICIALIZAR*
+Se dimensionan y se inicializan los valores de las variables que intervienen en la simulación. 
+
+Si en el archivo de entrada <code>automata.in</code>, el nombre del fichero de configuración inicial toma el valor <code>aleatorio</code>, entonces se ejecuta la subrutina **CONF_ALEATORIA**. En caso contrario, se lee el estado inicial a partir del fichero con el nombre especificado.
+
+### Subrutina: *CONF_ALEATORIA*
+Se genera una configuración inicial aleatoria rellenando las celdas de la matriz de tamaño <code>n_mat</code> hasta alcanzar la densidad establecida en el fichero de entrada <code>automata.in</code>.
+
+### Subrutina: *EVOLUCION*
+Se definen los grupos de *2x2* celdas para la evolución del sistema en cada iteración. Al recorrer estas celdas *2x2* se calcula el número de ocupación (número de celdas con materia que contiene),  y en función de este, se ejecutan las subrutinas **R0**, **R1**, **R2**, **R3** y **R4** correspondientes.
+
+Tras evolucionar el sistema, se calcula la movilidad y se actualiza la matriz del sistema.
+
+### Subrutinas: *R0*, *R1*, *R2*, *R3* y *R4*
+
+### Subrutina: *VISUALIZACION_CONF_FINAL*
+Se genera el fichero <code> data-volcado.dat</code> que almacena la configuración final del sistema tras la simulación y se lanza el fichero <code> gnuplot/volcado.plt</code> para su representación.
+
+### Subrutina: *VISUALIZACION_MAGNITUDES*
+Se lanza los ficheros <code> gnuplot/energía.plt</code>, <code> gnuplot/movilidad.plt</code>, <code> gnuplot/masa.plt</code>, <code> gnuplot/energia-especifica.plt</code> y <code> gnuplot/porosidad.plt</code> para la representación de la evolución de las magnitudes correspondientes a lo largo de la simulación.
